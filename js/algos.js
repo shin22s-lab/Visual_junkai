@@ -154,12 +154,15 @@ export function simulatedAnnealing(D, n, init, opts = {}, rec = null) {
   return fin;
 }
 
-/* ---------- 参照: Held-Karp 厳密解 (n ≤ 13) ---------- */
+/* ---------- 参照: Held-Karp 厳密解 (n ≤ 20) ----------
+ * 計算量 O(n² 2ⁿ), メモリ O(n 2ⁿ)。n=20 で dp 約 40MB (Float32) + 親表 10MB、数秒かかる */
+export const HK_MAX = 20;      // 厳密解を計算する上限
+export const HK_HEAVY = 15;    // これ以上は高負荷 (数百 ms〜数秒、数十 MB)
 export function heldKarp(D, n) {
-  if (n > 13) return null;
+  if (n > HK_MAX) return null;
   if (n <= 3) return Array.from({ length: n }, (_, i) => i);
   const m = n - 1, full = 1 << m;
-  const dp = new Float64Array(full * m).fill(Infinity);
+  const dp = new Float32Array(full * m).fill(Infinity); // n=20 でのメモリ節約 (長さは最後に倍精度で再計算)
   const par = new Int8Array(full * m).fill(-1);
   for (let j = 0; j < m; j++) dp[(1 << j) * m + j] = D[0 * n + (j + 1)];
   for (let S = 1; S < full; S++) {

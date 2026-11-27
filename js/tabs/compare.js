@@ -35,7 +35,7 @@ function solve(key) {
 function cards() {
   const g = $('c-grid'); g.innerHTML = '';
   const list = [...METHODS];
-  if (S.n <= 13) list.push({ key: 'opt', name: '厳密解 (Held-Karp)', type: '参照', desc: 'O(n² 2ⁿ) 動的計画法' });
+  if (S.n <= A.HK_MAX) list.push({ key: 'opt', name: '厳密解 (Held-Karp)', type: '参照', desc: S.n >= A.HK_HEAVY ? '⚠ O(n² 2ⁿ) — n=15〜20 は高負荷: 数秒・最大約50MB、計算中は画面が固まります' : 'O(n² 2ⁿ) 動的計画法' });
   for (const m of list) {
     const d = document.createElement('div'); d.className = 'card';
     d.innerHTML = `<div class="ttl"><span><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${COLORS[m.key]};margin-right:6px"></span>${m.name}</span><span class="m" id="c-m-${m.key}">—</span></div><canvas id="c-cv-${m.key}"></canvas><div class="small" style="padding:4px">${m.type} · ${m.desc}</div>`;
@@ -76,7 +76,7 @@ export async function runAll() {
   results = {};
   const list = cards();
   for (const m of list) {
-    $('c-m-' + m.key).textContent = '計算中…';
+    $('c-m-' + m.key).textContent = m.key === 'opt' && S.n >= A.HK_HEAVY ? '計算中… (高負荷)' : '計算中…';
     await new Promise((r) => setTimeout(r, 10));
     results[m.key] = solve(m.key);
     drawCard(m.key);

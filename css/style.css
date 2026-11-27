@@ -27,6 +27,7 @@ main { padding: 16px 24px 32px; max-width: 1500px; margin: 0 auto; }
 .toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
 .toolbar .grow { flex: 1; min-width: 160px; }
 .hint, .small { color: var(--dim); font-size: 12px; }
+.warn { color: #ffb703; font-weight: 500; }
 .status { font-family: var(--mono); font-size: 12px; color: var(--dim); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px; min-width: 0; position: relative; }
 .cardhead { font-size: 13px; margin: 2px 4px 8px; }

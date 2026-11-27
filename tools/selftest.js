@@ -7,7 +7,7 @@ import { AttentionModel } from '../js/ml/attention.js';
 import pre from '../js/ml/pretrained_n20.js';
 const m = new AttentionModel(pre.cfg); m.load(pre);
 let ok = true;
-for (const n of [8, 12, 30, 60]) {
+for (const n of [8, 12, 16, 20, 30, 60]) {
   const P = randomInstance(n, 11), D = distMatrix(P);
   const nn = A.nearestNeighbor(D, n, 0);
   const res = { nn, ls: A.localSearch(D, n, nn), sa: A.simulatedAnnealing(D, n, nn), som: new SOM(P).run(), q: new QLearner(P).run(), attn: m.solve(P), opt: A.heldKarp(D, n) };
