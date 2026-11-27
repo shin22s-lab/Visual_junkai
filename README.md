@@ -1,0 +1,70 @@
+# Visual 巡回 — TSP: 機械学習 vs アルゴリズム
+
+巡回セールスマン問題 (TSP) を、**機械学習 3 手法**と**古典アルゴリズム 3 手法**で解き比べ、
+ML の学習過程を「経路と損失」だけでなく内部状態まで可視化する静的サイト。
+すべてブラウザ内で計算し、外部ライブラリやビルドは不要（自動微分も自前実装）。
+
+## 手法
+
+| 区分 | 手法 | 可視化される中身 |
+|---|---|---|
+| アルゴリズム | ① 最近傍法（実装が最も容易） | 各ステップの候補・選んだ辺の長さ |
+| アルゴリズム | ② 2-opt + Or-opt 局所探索 | 外す辺 / 張る辺、近傍操作の回数 |
+| アルゴリズム | ③ 焼きなまし法 | 現在解と最良解、温度・受理率 |
+| ML (教師なし) | SOM（Kohonen リング） | ニューロン配置、近傍関数 h(r)、η・σ の減衰、勝利回数（死にニューロン）、量子化誤差 |
+| ML (表形式 RL) | Q 学習 | Q 表ヒートマップ、訪問回数表、都市ごとの Q 行、argmax 方策の矢印、TD 誤差、ε |
+| ML (深層 RL) | Attention モデル + REINFORCE | サンプル巡回と advantage、層ごとの勾配ノルム、方策エントロピー、ポインタ確率 (step×都市)、エンコーダ自己注意、埋め込みの PCA、重み行列 |
+
+n ≤ 13 では Held-Karp 動的計画法で厳密解も求め、比較の基準にする。
+
+## タブ
+
+- **比較**: 同一インスタンスで全手法を実行し、巡回長・最適 (最良) との差・実行時間を表示
+- **アルゴリズム**: 3 手法の探索過程をコマ送り再生
+- **ML① SOM / ML② Q学習 / ML③ Attention**: ブラウザ上でリアルタイムに学習し、内部状態を描画
+- **解説**: 公平性の注意点・元論文との違い・参考文献
+
+URL パラメータでインスタンスを指定できる: `?n=50&seed=3&kind=cluster#compare`（`kind` = `uniform` / `cluster` / `circle`）
+
+## ローカルで動かす
+
+ES Modules を使うため `file://` では動かない。簡易サーバ経由で開く。
+
+```bash
+python3 -m http.server 8000
+# → http://localhost:8000/
+```
+
+## GitHub Pages
+
+Settings → Pages → *Deploy from a branch* → `main` / `/ (root)`。`.nojekyll` 同梱。
+
+## 構成
+
+```
+index.html, css/style.css
+js/core.js            乱数・インスタンス生成・距離
+js/algos.js           最近傍法 / 2-opt+Or-opt / 焼きなまし / Held-Karp
+js/ml/autodiff.js     最小の逆伝播ライブラリ (2 次元テンソル, Adam)
+js/ml/attention.js    Attention モデル + REINFORCE トレーナー
+js/ml/som.js          SOM
+js/ml/qlearn.js       Q 学習
+js/ml/pretrained_n20.js  事前学習済み重み (n=20)
+js/tabs/*.js          各タブの UI と描画
+js/draw.js            Canvas 描画 (折れ線・ヒートマップ・棒・散布)
+tools/train_attention.js  事前学習スクリプト (Node 18+)
+tools/selftest.js     全手法の解の妥当性チェック
+```
+
+### 事前学習の再実行
+
+```bash
+node tools/train_attention.js 10000   # n=20, batch 16 × 8 samples
+node tools/selftest.js
+```
+
+## 注意
+
+- SOM と Q 学習はインスタンスごとに学習するため、比較タブの時間は学習込み。Attention は事前学習済みで推論時間のみ。
+- Attention は n=20 で学習しているので、大きく異なる n では汎化性能を見ることになる（n=100 以上では大きく劣化する）。
+- Q 学習は状態 = 現在の都市とした近似（訪問済み集合は行動マスクのみ）。都市数が増えると性能が落ちるのはこの設計上の限界。

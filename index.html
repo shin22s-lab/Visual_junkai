@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual 巡回 — TSP: 機械学習 vs アルゴリズム</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M5 8L27 6L22 26L9 22Z%22 fill=%22none%22 stroke=%22%23c77dff%22 stroke-width=%223%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Visual 巡回</h1>
+    <p>巡回セールスマン問題 — 機械学習 3 手法 vs 古典アルゴリズム 3 手法。学習の中身をブラウザ上で開示する。</p>
+  </div>
+  <div class="instance">
+    <label>都市数 <input id="g-n" type="number" min="5" max="200" value="30"></label>
+    <label>seed <input id="g-seed" type="number" min="1" value="1"></label>
+    <label>分布
+      <select id="g-kind"><option value="uniform">一様</option><option value="cluster">クラスタ</option><option value="circle">円周</option></select>
+    </label>
+    <button id="g-new">適用</button>
+    <button id="g-rand" class="ghost">ランダム</button>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button data-tab="compare" class="active">比較</button>
+  <button data-tab="algo">アルゴリズム</button>
+  <button data-tab="som">ML① SOM</button>
+  <button data-tab="q">ML② Q学習</button>
+  <button data-tab="attn">ML③ Attention + REINFORCE</button>
+  <button data-tab="about">解説</button>
+</nav>
+
+<main>
+<!-- ======================= 比較 ======================= -->
+<section id="tab-compare" class="tab active">
+  <div class="toolbar">
+    <button id="c-run" class="primary">全手法を実行</button>
+    <span class="hint">同じインスタンスで 6 手法 (+ n≤13 のとき厳密解) を実行。時間は手元ブラウザでの実測。</span>
+  </div>
+  <div id="c-grid" class="grid-tours"></div>
+  <div class="row2">
+    <div class="card"><canvas id="c-bar" class="h260"></canvas></div>
+    <div class="card"><table id="c-table" class="tbl"></table><p class="small" id="c-note"></p></div>
+  </div>
+</section>
+
+<!-- ======================= アルゴリズム ======================= -->
+<section id="tab-algo" class="tab">
+  <div class="toolbar">
+    <select id="a-method">
+      <option value="nn">① 最近傍法 (実装が最も容易)</option>
+      <option value="ls">② 2-opt + Or-opt 局所探索</option>
+      <option value="sa">③ 焼きなまし法 (SA)</option>
+    </select>
+    <button id="a-run" class="primary">実行 → 再生</button>
+    <button id="a-pause">一時停止</button>
+    <label>速度 <input id="a-speed" type="range" min="1" max="60" value="12"></label>
+    <input id="a-scrub" type="range" min="0" max="0" value="0" class="grow">
+  </div>
+  <div class="row-main">
+    <div class="card square"><canvas id="a-map"></canvas><div id="a-note" class="note"></div></div>
+    <div class="col">
+      <div class="card"><canvas id="a-chart1" class="h200"></canvas></div>
+      <div class="card"><canvas id="a-chart2" class="h200"></canvas></div>
+      <div class="card explain" id="a-explain"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SOM ======================= -->
+<section id="tab-som" class="tab">
+  <div class="toolbar">
+    <button id="s-play" class="primary">▶ 学習</button>
+    <button id="s-step">1 step</button>
+    <button id="s-reset">リセット</button>
+    <label>速度 (iter/frame) <input id="s-speed" type="range" min="1" max="400" value="40"></label>
+    <label>ニューロン数/都市 <input id="s-ratio" type="number" min="1" max="10" step="0.5" value="3"></label>
+    <span id="s-status" class="status"></span>
+  </div>
+  <div class="row-main">
+    <div class="card square"><canvas id="s-map"></canvas>
+      <div class="legend">点の色 = ニューロン番号 (リング上の位置) / 点の大きさ = 直近の更新で受けた近傍関数 h<sub>k</sub> / 黄枠 = 勝者 / 白線 = 現在の巡回</div>
+    </div>
+    <div class="col">
+      <div class="card"><canvas id="s-h" class="h160"></canvas></div>
+      <div class="card"><canvas id="s-sched" class="h160"></canvas></div>
+      <div class="card"><canvas id="s-loss" class="h160"></canvas></div>
+      <div class="card"><canvas id="s-win" class="h140"></canvas></div>
+    </div>
+  </div>
+  <div class="card explain">
+    <h3>何が起きているか</h3>
+    <p>都市 <i>x</i> をランダムに 1 つ提示 → 最も近いニューロン（勝者 <i>w*</i>）を探す → リング上で勝者に近いニューロンほど強く <i>x</i> の方へ引き寄せる。</p>
+    <pre>w_k ← w_k + η(t) · h_k · (x − w_k),   h_k = exp(−r(k,w*)² / 2σ(t)²)</pre>
+    <p><b>r(k,w*)</b> はリング上の番号差（空間距離ではない）。σ が大きい序盤はリング全体が一緒に動き大まかな形を、σ が小さい終盤は個々の都市への細かい当てはめを行う。上の近傍関数グラフの幅が縮んでいく様子がそれ。
+    巡回路は「各都市の勝者ニューロン番号」でソートした順。勝利回数 0 のニューロン（死にニューロン）は都市間の“糸”として機能する。</p>
+  </div>
+</section>
+
+<!-- ======================= Q学習 ======================= -->
+<section id="tab-q" class="tab">
+  <div class="toolbar">
+    <button id="q-play" class="primary">▶ 学習</button>
+    <button id="q-step">1 episode</button>
+    <button id="q-reset">リセット</button>
+    <label>速度 (ep/frame) <input id="q-speed" type="range" min="1" max="200" value="10"></label>
+    <label>α <input id="q-alpha" type="number" step="0.05" min="0.01" max="1" value="0.2"></label>
+    <label>γ <input id="q-gamma" type="number" step="0.05" min="0" max="1" value="0.9"></label>
+    <label>初期Q <select id="q-init"><option value="zero">0</option><option value="dist">−距離</option></select></label>
+    <span id="q-status" class="status"></span>
+  </div>
+  <div class="row-main">
+    <div class="card square"><canvas id="q-map"></canvas>
+      <div class="legend">赤 = 直近エピソードの経路（探索含む） / 紫の矢印 = 各都市の Q 最大行動 (太さ = 2 位との差) / 白 = 現在の貪欲方策の巡回 / 都市をクリックで Q 行を表示</div>
+    </div>
+    <div class="col">
+      <div class="row2">
+        <div class="card"><canvas id="q-heat" class="h240"></canvas></div>
+        <div class="card"><canvas id="q-visits" class="h240"></canvas></div>
+      </div>
+      <div class="card"><canvas id="q-row" class="h160"></canvas></div>
+      <div class="card"><canvas id="q-len" class="h160"></canvas></div>
+      <div class="card"><canvas id="q-td" class="h140"></canvas></div>
+    </div>
+  </div>
+  <div class="card explain">
+    <h3>何が起きているか</h3>
+    <p>状態 = 今いる都市 <i>s</i>、行動 = 次に行く未訪問都市 <i>a</i>、報酬 = −d(s,a)。ε-greedy で 1 本巡回を生成し、各ステップで TD 誤差 δ により Q 表を更新する。</p>
+    <pre>δ = r + γ · max<sub>a'∈未訪問</sub> Q(a, a') − Q(s, a),   Q(s,a) ← Q(s,a) + α δ</pre>
+    <p>ヒートマップの <b>行</b> が「今いる都市」、<b>列</b> が「次に行く都市」。学習が進むと各行で少数のセルだけが明るくなり（＝その都市から行くべき先が定まる）、右の訪問回数表は ε の減衰とともに少数のセルへ集中する。
+    状態に「訪問済み集合」を含めない近似なので理論的には非マルコフであり、都市数が増えると性能が落ちる。これがこの手法の限界として比較タブにも表れる。</p>
+  </div>
+</section>
+
+<!-- ======================= Attention ======================= -->
+<section id="tab-attn" class="tab">
+  <div class="toolbar">
+    <button id="m-train" class="primary">▶ 学習</button>
+    <button id="m-pre">事前学習済みを読込</button>
+    <button id="m-init">ランダム初期化</button>
+    <label>学習 n <input id="m-n" type="number" min="5" max="50" value="20"></label>
+    <label>lr <input id="m-lr" type="number" step="0.0001" min="0.00001" max="0.01" value="0.001"></label>
+    <span id="m-status" class="status"></span>
+  </div>
+  <div class="grid4">
+    <div class="card"><canvas id="m-len" class="h180"></canvas></div>
+    <div class="card"><canvas id="m-gap" class="h180"></canvas></div>
+    <div class="card"><canvas id="m-ent" class="h180"></canvas></div>
+    <div class="card"><canvas id="m-gn" class="h180"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="cardhead">直近バッチ 1 インスタンス目の K 本のサンプル巡回 <span class="small">青 = 平均より短い（log π を上げる） / 赤 = 平均より長い（下げる）。REINFORCE の勾配はこの符号付き重みで決まる。</span></div>
+    <div id="m-batch" class="grid-batch"></div>
+  </div>
+  <h2 class="sec">推論の中身（上部で設定したインスタンス）</h2>
+  <div class="toolbar">
+    <label>デコードステップ t <input id="m-t" type="range" min="0" max="0" value="0" class="grow"></label>
+    <span id="m-tval" class="status"></span>
+    <label>層 <select id="m-layer"></select></label>
+    <label>重み <select id="m-param"></select></label>
+  </div>
+  <div class="row-main">
+    <div class="card square"><canvas id="m-map"></canvas>
+      <div class="legend">ステップ t の各候補都市の選択確率 π(j | 経路) を円の大きさ・色で表示 / 白 = ここまでの経路 / 黄 = 選んだ都市 / 都市クリックでその都市からの自己注意の重みを水色の線で表示</div>
+    </div>
+    <div class="col">
+      <div class="row2">
+        <div class="card"><canvas id="m-ptr" class="h240"></canvas></div>
+        <div class="card"><canvas id="m-att" class="h240"></canvas></div>
+      </div>
+      <div class="row2">
+        <div class="card"><canvas id="m-pca" class="h220"></canvas></div>
+        <div class="card"><canvas id="m-w" class="h220"></canvas></div>
+      </div>
+      <div class="card"><canvas id="m-prob" class="h140"></canvas></div>
+    </div>
+  </div>
+  <div class="card explain">
+    <h3>モデルの構造（すべて自前実装・外部ライブラリなし）</h3>
+<pre>座標 x_i ∈ R²  →  h_i⁰ = W_e x_i + b_e   (d = 32)
+各層 ℓ:  A = softmax( (H W_Q)(H W_K)ᵀ / √d )     ← 都市間の自己注意 (右上ヒートマップ)
+         H' = H + A (H W_V)
+         H  = H' + FF(H')                          (ReLU, 64 ユニット)
+デコード: ctx = [ mean(H) ; h_first ; h_last ]  →  q = ctx · W_ctx
+         u_j = 10 · tanh( q · (W_K' h_j) / √d )   (訪問済み j はマスク)
+         π(j) = softmax(u)_j                      ← ポインタ確率 (左上ヒートマップの 1 行)
+学習:    L(θ) = E[ (len(τ) − b) · log π_θ(τ) ],  b = 同じインスタンスの K=8 サンプルの平均長</pre>
+    <p>教師データ（正解巡回）は使わない。サンプルした巡回のうち平均より短いものの確率を上げ、長いものを下げるだけで方策が改善していく（上のバッチ表示）。
+    「中身」の見方: <b>ポインタ確率</b>は各ステップでモデルがどの都市を候補と見ているか、<b>自己注意</b>は埋め込みを作るときにどの都市の情報を混ぜたか、<b>埋め込み PCA</b> は 32 次元の都市表現を 2 次元に射影したもの（色 = 巡回での訪問順）で、学習が進むと訪問順に沿った構造が現れる。</p>
+  </div>
+</section>
+
+<!-- ======================= 解説 ======================= -->
+<section id="tab-about" class="tab">
+  <div class="card explain prose" id="about"></div>
+</section>
+</main>
+<footer>Visual_junkai — すべてブラウザ内で計算（サーバ不要）。<a href="https://github.com/shin22s-lab/Visual_junkai">GitHub</a></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
