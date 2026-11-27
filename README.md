@@ -16,7 +16,9 @@ ML の学習過程を「経路と損失」だけでなく内部状態まで可�
 | ML (深層 RL) | Attention モデル + REINFORCE | サンプル巡回と advantage、層ごとの勾配ノルム、方策エントロピー、ポインタ確率 (step×都市)、エンコーダ自己注意、埋め込みの PCA、重み行列 |
 
 n ≤ 20 では Held-Karp 動的計画法で厳密解も求め、比較の基準にする。
-**注意: n=15〜20 は高負荷**（計算量 $O(n^2 2^n)$。端末によっては数秒、最大約 50MB のメモリを使い、計算中は画面が固まる）。
+**注意: n=15〜20 は高負荷**（計算量 $O(n^2 2^n)$。端末によっては数秒、最大約 50MB のメモリを使う）。
+
+**⚡ Boost mode**（比較タブのチェックボックス）をオンにすると、n>20 でも分枝限定法（Held-Karp 1-tree 下界 + 劣勾配法、Volgenant–Jonker 型分枝）で厳密解を求める。n に上限はないが計算時間はインスタンス次第で急増する（目安: n=50 で数秒以内、n=100 で数十秒〜数分以上）。打ち切ると最良巡回と証明済み下界の区間を表示する。厳密解はすべて Web Worker で計算するので画面は固まらない。
 
 ## タブ
 
@@ -46,6 +48,8 @@ Settings → Pages → *Deploy from a branch* → `main` / `/ (root)`。`.nojeky
 index.html, css/style.css
 js/core.js            乱数・インスタンス生成・距離
 js/algos.js           最近傍法 / 2-opt+Or-opt / 焼きなまし / Held-Karp
+js/exact.js           分枝限定法 (Boost mode)
+js/exact_worker.js    厳密解用 Web Worker
 js/ml/autodiff.js     最小の逆伝播ライブラリ (2 次元テンソル, Adam)
 js/ml/attention.js    Attention モデル + REINFORCE トレーナー
 js/ml/som.js          SOM

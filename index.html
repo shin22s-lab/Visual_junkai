@@ -38,7 +38,9 @@
 <section id="tab-compare" class="tab active">
   <div class="toolbar">
     <button id="c-run" class="primary">全手法を実行</button>
-    <span class="hint">同じインスタンスで 6 手法 (+ n≤20 のとき厳密解) を実行。時間は手元ブラウザでの実測。<b class="warn">注意: n=15〜20 の厳密解は高負荷です (計算量 O(n²2ⁿ)、数秒・最大約50MB のメモリ、計算中は画面が固まります)。</b></span>
+    <label class="boost" title="n>20 でも分枝限定法で厳密解を計算する"><input type="checkbox" id="c-boost"> ⚡ Boost mode</label>
+    <button id="c-stop" hidden>⏹ 厳密解の計算を打切り</button>
+    <span class="hint">同じインスタンスで 6 手法 + 厳密解を実行 (n≤20 は Held-Karp、n>20 は Boost mode オン時のみ分枝限定法)。時間は手元ブラウザでの実測。厳密解は別スレッドで計算するので、その間も画面は操作できる。<br><b class="warn">注意: n=15〜20 の厳密解は高負荷 (計算量 O(n²2ⁿ)、数秒・最大約50MB のメモリ)。Boost mode は n に上限がないが、計算時間はインスタンス次第で急増する (目安: n=50 で数秒以内、n=75 で数十秒、n=100 で数十秒〜数分以上)。途中で打ち切ると、その時点の最良巡回と「最適解はこの範囲」という区間を表示する。</b></span>
   </div>
   <div id="c-grid" class="grid-tours"></div>
   <div class="row2">

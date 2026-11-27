@@ -21,7 +21,9 @@ export function init() {
 <ul>
 <li>SOM と Q 学習は<b>そのインスタンス専用に毎回学習</b>するため、計測時間は学習込み。</li>
 <li>Attention モデルは<b>ランダムな n=20 のインスタンス群で事前学習</b>した重みを同梱しており (<code>tools/train_attention.js</code> で再生成可能)、比較タブの時間は推論 1 回分。学習と異なる n では汎化性能を見ることになる。</li>
-<li>2-opt と焼きなまし法は最近傍法の解から開始する。n ≤ 20 では Held-Karp 動的計画法 (計算量 O(n²2ⁿ)) で厳密解を求めて基準とする。<b>n=15〜20 は高負荷</b>で、端末によっては数秒かかり最大約 50MB のメモリを使う (計算中は画面が固まる)。</li>
+<li>2-opt と焼きなまし法は最近傍法の解から開始する。n ≤ 20 では Held-Karp 動的計画法 (計算量 O(n²2ⁿ)) で厳密解を求めて基準とする。<b>n=15〜20 は高負荷</b>で、端末によっては数秒かかり最大約 50MB のメモリを使う。</li>
+<li><b>⚡ Boost mode</b> をオンにすると、n>20 でも<b>分枝限定法</b> (Held-Karp の 1-tree 下界 + 劣勾配法、Volgenant–Jonker 型の分枝) で厳密解を求める。n に上限はないが、TSP は NP 困難なので時間はインスタンス次第で急増する (n=100 で数十秒〜数分以上)。打ち切った場合は「最良巡回 (上界)」と「証明済みの下界」を表示し、真の最適解がその区間にあることだけを主張する。</li>
+<li>厳密解はいずれも Web Worker (別スレッド) で計算するので、計算中も画面は操作できる。</li>
 <li>時間はブラウザと端末に依存する。数値は目安として見てほしい。</li>
 </ul>
 
@@ -43,5 +45,7 @@ export function init() {
 <li>G. A. Croes, "A method for solving traveling-salesman problems", Oper. Res. 6, 1958 (2-opt) / I. Or, PhD thesis, Northwestern Univ., 1976 (Or-opt).</li>
 <li>S. Kirkpatrick, C. D. Gelatt, M. P. Vecchi, "Optimization by simulated annealing", Science 220, 1983.</li>
 <li>M. Held, R. M. Karp, "A dynamic programming approach to sequencing problems", J. SIAM 10, 1962.</li>
+<li>M. Held, R. M. Karp, "The traveling-salesman problem and minimum spanning trees", Oper. Res. 18, 1970 / Part II, Math. Programming 1, 1971 (1-tree 下界).</li>
+<li>T. Volgenant, R. Jonker, "A branch and bound algorithm for the symmetric traveling salesman problem based on the 1-tree relaxation", Eur. J. Oper. Res. 9, 1982.</li>
 </ul>`;
 }
