@@ -59,7 +59,12 @@ js/tabs/*.js          各タブの UI と描画
 js/draw.js            Canvas 描画 (折れ線・ヒートマップ・棒・散布)
 tools/train_attention.js  事前学習スクリプト (Node 18+)
 tools/selftest.js     全手法の解の妥当性チェック
+tools/stamp.js        キャッシュ対策: 全ファイル参照に ?v=<内容ハッシュ> を付与
 ```
+
+### 更新時の手順
+
+ファイルを変更したら commit 前に `node tools/stamp.js` を実行する（ブラウザ、特に iOS Safari が古い JS を使い続けるのを防ぐ）。
 
 ### 事前学習の再実行
 

@@ -1,9 +1,9 @@
-import { S, onInstance } from '../state.js';
-import { tourLength, now } from '../core.js';
-import * as A from '../algos.js';
-import { SOM } from '../ml/som.js';
-import { QLearner } from '../ml/qlearn.js';
-import { prep, mapper, drawTour, drawCities, barChart, COLORS } from '../draw.js';
+import { S, onInstance } from '../state.js?v=9719cdd940';
+import { tourLength, now } from '../core.js?v=9719cdd940';
+import * as A from '../algos.js?v=9719cdd940';
+import { SOM } from '../ml/som.js?v=9719cdd940';
+import { QLearner } from '../ml/qlearn.js?v=9719cdd940';
+import { prep, mapper, drawTour, drawCities, barChart, COLORS } from '../draw.js?v=9719cdd940';
 
 export const METHODS = [
   { key: 'nn', name: '最近傍法', type: 'アルゴリズム', desc: '都市0から貪欲に最近の未訪問都市へ' },
@@ -98,7 +98,7 @@ function runExact(id) {
     stopWorker();
     exactLive = null;
     const t0 = now();
-    worker = new Worker(new URL('../exact_worker.js', import.meta.url), { type: 'module' });
+    worker = new Worker(new URL('../exact_worker.js?v=9719cdd940', import.meta.url), { type: 'module' });
     $('c-stop').hidden = mode !== 'bnb';
     if (lab) lab.textContent = mode === 'hk' && S.n >= A.HK_HEAVY ? '計算中… (高負荷)' : '計算中…';
     const finish = (res) => { if (id === runId && res) { results.opt = res; drawCard('opt'); summary(); } stopWorker(); resolve(); };

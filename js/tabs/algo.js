@@ -1,7 +1,7 @@
-import { S, onInstance, visible } from '../state.js';
-import * as A from '../algos.js';
-import { tourLength } from '../core.js';
-import { prep, mapper, drawTour, drawCities, edge, lineChart, barChart, COLORS } from '../draw.js';
+import { S, onInstance, visible } from '../state.js?v=9719cdd940';
+import * as A from '../algos.js?v=9719cdd940';
+import { tourLength } from '../core.js?v=9719cdd940';
+import { prep, mapper, drawTour, drawCities, edge, lineChart, barChart, COLORS } from '../draw.js?v=9719cdd940';
 
 const $ = (id) => document.getElementById(id);
 let trace = [], frame = 0, playing = false, method = 'nn', raf = 0;

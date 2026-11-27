@@ -1,8 +1,8 @@
-import { S, onInstance, visible } from '../state.js';
-import { QLearner } from '../ml/qlearn.js';
-import * as A from '../algos.js';
-import { tourLength } from '../core.js';
-import { prep, mapper, drawTour, drawCities, arrow, heatmap, lineChart, barChart, viridis, COLORS } from '../draw.js';
+import { S, onInstance, visible } from '../state.js?v=9719cdd940';
+import { QLearner } from '../ml/qlearn.js?v=9719cdd940';
+import * as A from '../algos.js?v=9719cdd940';
+import { tourLength } from '../core.js?v=9719cdd940';
+import { prep, mapper, drawTour, drawCities, arrow, heatmap, lineChart, barChart, viridis, COLORS } from '../draw.js?v=9719cdd940';
 
 const $ = (id) => document.getElementById(id);
 let ql = null, playing = false, raf = 0, refLen = null, sel = 0;
