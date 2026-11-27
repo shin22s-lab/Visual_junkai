@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visual 巡回 — TSP: 機械学習 vs アルゴリズム</title>
-<link rel="stylesheet" href="css/style.css?v=ae5ea75e1e">
+<link rel="stylesheet" href="css/style.css?v=e869abac31">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M5 8L27 6L22 26L9 22Z%22 fill=%22none%22 stroke=%22%23c77dff%22 stroke-width=%223%22/%3E%3C/svg%3E">
 </head>
 <body>
 <header>
   <div class="brand">
     <h1>Visual 巡回</h1>
-    <p>巡回セールスマン問題 — 機械学習 3 手法 vs 古典アルゴリズム 3 手法。学習の中身をブラウザ上で開示する。</p>
+    <p>巡回セールスマン問題 — 学習する 3 手法 (問題ごとに学習 ×2 / 事前学習して使い回し ×1) vs 古典アルゴリズム 3 手法。学習の中身をブラウザ上で開示する。</p>
   </div>
   <div class="instance">
     <label>都市数 <input id="g-n" type="number" min="5" max="200" value="30"></label>
@@ -96,6 +96,7 @@
   </div>
   <div class="card explain">
     <h3>何が起きているか</h3>
+    <p class="small"><b>分類: 問題ごとに学習</b> — ニューラルネット (Kohonen) の学習則を使うが、学ぶのは「この 1 問の都市配置」だけで別の問題には使い回せない。使い方としては焼きなまし法と同じ「1 問を解く反復最適化」で、σ を縮める操作は焼きなましの温度を下げる操作と同じ “粗→細” の役割を持つ (乱数で揺らす代わりに、目的関数そのものをぼかして局所解を避ける)。</p>
     <p>都市 <i>x</i> をランダムに 1 つ提示 → 最も近いニューロン（勝者 <i>w*</i>）を探す → リング上で勝者に近いニューロンほど強く <i>x</i> の方へ引き寄せる。</p>
     <pre>w_k ← w_k + η(t) · h_k · (x − w_k),   h_k = exp(−r(k,w*)² / 2σ(t)²)</pre>
     <p><b>r(k,w*)</b> はリング上の番号差（空間距離ではない）。σ が大きい序盤はリング全体が一緒に動き大まかな形を、σ が小さい終盤は個々の都市への細かい当てはめを行う。上の近傍関数グラフの幅が縮んでいく様子がそれ。
@@ -131,6 +132,7 @@
   </div>
   <div class="card explain">
     <h3>何が起きているか</h3>
+    <p class="small"><b>分類: 問題ごとに学習</b> — 強化学習の更新則を使うが、Q 表はこの 1 問専用 (都市の番号に紐づく) で、別の問題には使い回せない。</p>
     <p>状態 = 今いる都市 <i>s</i>、行動 = 次に行く未訪問都市 <i>a</i>、報酬 = −d(s,a)。ε-greedy で 1 本巡回を生成し、各ステップで TD 誤差 δ により Q 表を更新する。</p>
     <pre>δ = r + γ · max<sub>a'∈未訪問</sub> Q(a, a') − Q(s, a),   Q(s,a) ← Q(s,a) + α δ</pre>
     <p>ヒートマップの <b>行</b> が「今いる都市」、<b>列</b> が「次に行く都市」。学習が進むと各行で少数のセルだけが明るくなり（＝その都市から行くべき先が定まる）、右の訪問回数表は ε の減衰とともに少数のセルへ集中する。
@@ -183,6 +185,7 @@
   </div>
   <div class="card explain">
     <h3>モデルの構造（すべて自前実装・外部ライブラリなし）</h3>
+    <p class="small"><b>分類: 事前学習して使い回し</b> — 3 つの学習手法のうち、学んだことを<b>別の問題に汎化</b>させるのはこれだけ。重みは座標を入力とする関数なので、見たことのない配置にも推論 1 回で巡回を出せる (ただし学習時と大きく違う n や分布では精度が落ちる)。</p>
 <pre>座標 x_i ∈ R²  →  h_i⁰ = W_e x_i + b_e   (d = 32)
 各層 ℓ:  A = softmax( (H W_Q)(H W_K)ᵀ / √d )     ← 都市間の自己注意 (右上ヒートマップ)
          H' = H + A (H W_V)
@@ -240,6 +243,6 @@
 </section>
 </main>
 <footer>Visual_junkai — すべてブラウザ内で計算（サーバ不要）。<a href="https://github.com/shin22s-lab/Visual_junkai">GitHub</a></footer>
-<script type="module" src="js/app.js?v=ae5ea75e1e"></script>
+<script type="module" src="js/app.js?v=e869abac31"></script>
 </body>
 </html>

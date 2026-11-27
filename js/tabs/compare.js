@@ -1,17 +1,17 @@
-import { S, onInstance } from '../state.js?v=ae5ea75e1e';
-import { tourLength, now } from '../core.js?v=ae5ea75e1e';
-import * as A from '../algos.js?v=ae5ea75e1e';
-import { SOM } from '../ml/som.js?v=ae5ea75e1e';
-import { QLearner } from '../ml/qlearn.js?v=ae5ea75e1e';
-import { prep, mapper, drawTour, drawCities, barChart, COLORS } from '../draw.js?v=ae5ea75e1e';
+import { S, onInstance } from '../state.js?v=e869abac31';
+import { tourLength, now } from '../core.js?v=e869abac31';
+import * as A from '../algos.js?v=e869abac31';
+import { SOM } from '../ml/som.js?v=e869abac31';
+import { QLearner } from '../ml/qlearn.js?v=e869abac31';
+import { prep, mapper, drawTour, drawCities, barChart, COLORS } from '../draw.js?v=e869abac31';
 
 export const METHODS = [
-  { key: 'nn', name: '最近傍法', type: 'アルゴリズム', desc: '都市0から貪欲に最近の未訪問都市へ' },
-  { key: 'ls', name: '2-opt + Or-opt', type: 'アルゴリズム', desc: '最近傍法の解を局所最適まで改善' },
-  { key: 'sa', name: '焼きなまし法', type: 'アルゴリズム', desc: '2-opt/挿入近傍, 幾何冷却' },
-  { key: 'som', name: 'SOM', type: 'ML (教師なし)', desc: '学習時間込み (インスタンスごとに学習)' },
-  { key: 'q', name: 'Q学習', type: 'ML (表形式RL)', desc: '学習時間込み (インスタンスごとに学習)' },
-  { key: 'attn', name: 'Attention+RL', type: 'ML (深層RL)', desc: '事前学習済み・推論 (greedy) のみの時間' },
+  { key: 'nn', name: '最近傍法', type: 'アルゴリズム (学習なし)', desc: '都市0から貪欲に最近の未訪問都市へ' },
+  { key: 'ls', name: '2-opt + Or-opt', type: 'アルゴリズム (学習なし)', desc: '最近傍法の解を局所最適まで改善' },
+  { key: 'sa', name: '焼きなまし法', type: 'アルゴリズム (学習なし)', desc: '2-opt/挿入近傍, 幾何冷却' },
+  { key: 'som', name: 'SOM', type: '問題ごとに学習 (教師なし)', desc: 'この 1 問の都市配置に当てはめる。時間は学習込み' },
+  { key: 'q', name: 'Q学習', type: '問題ごとに学習 (表形式RL)', desc: 'この 1 問専用の Q 表を作る。時間は学習込み' },
+  { key: 'attn', name: 'Attention+RL', type: '事前学習して使い回し (深層RL)', desc: '多数の問題で学習済み。時間は推論 (greedy) 1 回のみ' },
 ];
 const $ = (id) => document.getElementById(id);
 let results = {};
@@ -82,7 +82,7 @@ function summary() {
     labels: order.map((k) => METHODS.find((m) => m.key === k).name), colors: order.map((k) => COLORS[k]), fmt: (v) => v.toFixed(1) + '%',
   });
   const tn = S.pretrained.n;
-  let note = `Attention モデル: ${S.modelTag}${S.n !== tn ? ` — 学習時の n=${tn} と異なる n=${S.n} への汎化として評価` : ''}。SOM・Q学習は毎回このインスタンス上で学習するので、時間は学習込み。Attention は多数のランダムインスタンスで事前に学習済みで、ここでは推論 1 回の時間のみ。`;
+  let note = `Attention モデル: ${S.modelTag}${S.n !== tn ? ` — 学習時の n=${tn} と異なる n=${S.n} への汎化として評価` : ''}。SOM・Q学習は「問題ごとに学習」(この 1 問にゼロから当てはめる反復最適化) なので時間は学習込み。Attention は「事前学習して使い回し」で、新しい問題は推論 1 回で解くので時間は推論のみ。`;
   if (results.opt && !proven) note += ` 分枝限定法は打ち切ったため最適性は未証明。証明済みの下界は ${results.opt.lb.toFixed(4)} で、真の最適解はこれ以上・${results.opt.len.toFixed(4)} 以下。`;
   $('c-note').textContent = note;
 }
@@ -98,7 +98,7 @@ function runExact(id) {
     stopWorker();
     exactLive = null;
     const t0 = now();
-    worker = new Worker(new URL('../exact_worker.js?v=ae5ea75e1e', import.meta.url), { type: 'module' });
+    worker = new Worker(new URL('../exact_worker.js?v=e869abac31', import.meta.url), { type: 'module' });
     $('c-stop').hidden = mode !== 'bnb';
     if (lab) lab.textContent = mode === 'hk' && S.n >= A.HK_HEAVY ? '計算中… (高負荷)' : '計算中…';
     const finish = (res) => { if (id === runId && res) { results.opt = res; drawCard('opt'); summary(); } stopWorker(); resolve(); };

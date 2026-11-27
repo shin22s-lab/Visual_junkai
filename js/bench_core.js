@@ -1,11 +1,11 @@
 // ベンチマークの共通部分 (ブラウザの Worker と Node の tools/bench.js の両方から使う)
 //  - 1 インスタンスを全手法で解き、分枝限定法の最適解に対する超過率 [%] を返す
 //  - 「統計的に十分か」の判定
-import { randomInstance, distMatrix, tourLength, now } from './core.js?v=ae5ea75e1e';
-import * as A from './algos.js?v=ae5ea75e1e';
-import { SOM } from './ml/som.js?v=ae5ea75e1e';
-import { QLearner } from './ml/qlearn.js?v=ae5ea75e1e';
-import { branchAndBound } from './exact.js?v=ae5ea75e1e';
+import { randomInstance, distMatrix, tourLength, now } from './core.js?v=e869abac31';
+import * as A from './algos.js?v=e869abac31';
+import { SOM } from './ml/som.js?v=e869abac31';
+import { QLearner } from './ml/qlearn.js?v=e869abac31';
+import { branchAndBound } from './exact.js?v=e869abac31';
 
 export const BENCH_METHODS = ['nn', 'ls', 'sa', 'som', 'q', 'attn'];
 export const BENCH_NAMES = { nn: '最近傍法', ls: '2-opt+Or-opt', sa: '焼きなまし', som: 'SOM', q: 'Q学習', attn: 'Attention' };

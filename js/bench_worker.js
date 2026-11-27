@@ -1,6 +1,6 @@
 // ベンチマーク用 Web Worker: 1 インスタンスごとに結果を返す。停止は親側の terminate()。
-import { AttentionModel } from './ml/attention.js?v=ae5ea75e1e';
-import { makeSolvers, runInstance, assess, BENCH_METHODS } from './bench_core.js?v=ae5ea75e1e';
+import { AttentionModel } from './ml/attention.js?v=e869abac31';
+import { makeSolvers, runInstance, assess, BENCH_METHODS } from './bench_core.js?v=e869abac31';
 
 self.onmessage = (e) => {
   const { ns, kind, mode, N, nmax, batch, crit, model: mj } = e.data;

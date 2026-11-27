@@ -1,8 +1,8 @@
-import { S, onInstance, visible, pca2 } from '../state.js?v=ae5ea75e1e';
-import { AttentionModel, Trainer } from '../ml/attention.js?v=ae5ea75e1e';
-import { randomInstance, distMatrix, tourLength } from '../core.js?v=ae5ea75e1e';
-import * as A from '../algos.js?v=ae5ea75e1e';
-import { prep, mapper, drawTour, drawCities, edge, heatmap, lineChart, barChart, scatter, viridis, hue, COLORS } from '../draw.js?v=ae5ea75e1e';
+import { S, onInstance, visible, pca2 } from '../state.js?v=e869abac31';
+import { AttentionModel, Trainer } from '../ml/attention.js?v=e869abac31';
+import { randomInstance, distMatrix, tourLength } from '../core.js?v=e869abac31';
+import * as A from '../algos.js?v=e869abac31';
+import { prep, mapper, drawTour, drawCities, edge, heatmap, lineChart, barChart, scatter, viridis, hue, COLORS } from '../draw.js?v=e869abac31';
 
 const $ = (id) => document.getElementById(id);
 let trainer = null, training = false, raf = 0, ins = null, sel = -1, val = null;

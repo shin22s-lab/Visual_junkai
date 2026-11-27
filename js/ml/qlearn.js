@@ -4,7 +4,7 @@
 //  更新: Q(s,a) ← Q(s,a) + α [ r + γ max_{a'∈未訪問} Q(a,a') − Q(s,a) ]
 //  注意: 「訪問済み集合」を状態に含めない近似 (状態数 n で済むが厳密にはマルコフでない)。
 //        行動選択時に訪問済みをマスクすることで実行可能解だけを生成する。
-import { mulberry32, distMatrix, tourLength } from '../core.js?v=ae5ea75e1e';
+import { mulberry32, distMatrix, tourLength } from '../core.js?v=e869abac31';
 
 export class QLearner {
   constructor(pts, { alpha = 0.2, gamma = 0.9, eps0 = 1.0, epsMin = 0.02, episodes = null, start = 0, seed = 1, init = 'zero' } = {}) {

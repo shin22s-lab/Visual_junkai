@@ -1,6 +1,6 @@
 // 古典アルゴリズム: 最近傍法 / 2-opt+Or-opt 局所探索 / 焼きなまし法 / (参照用) Held-Karp 厳密DP
 // rec (配列) を渡すとアニメーション用のスナップショットを記録する。ベンチ時は null。
-import { mulberry32, tourLength, now } from './core.js?v=ae5ea75e1e';
+import { mulberry32, tourLength, now } from './core.js?v=e869abac31';
 
 /* ---------- 1. 最近傍法 (Nearest Neighbor) : O(n^2), 実装が最も容易 ---------- */
 export function nearestNeighbor(D, n, start = 0, rec = null) {

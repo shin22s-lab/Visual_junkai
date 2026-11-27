@@ -2,9 +2,9 @@
 //  mode 'hk' : Held-Karp DP (n ≤ 20)
 //  mode 'bnb': 分枝限定法 (n 無制限, Boost mode)
 // 進捗 (現在の最良巡回=上界, 下界, ノード数) を定期的に返す。中断は親側の terminate()。
-import { distMatrix } from './core.js?v=ae5ea75e1e';
-import { heldKarp, nearestNeighbor, simulatedAnnealing } from './algos.js?v=ae5ea75e1e';
-import { branchAndBound } from './exact.js?v=ae5ea75e1e';
+import { distMatrix } from './core.js?v=e869abac31';
+import { heldKarp, nearestNeighbor, simulatedAnnealing } from './algos.js?v=e869abac31';
+import { branchAndBound } from './exact.js?v=e869abac31';
 
 self.onmessage = (e) => {
   const { pts, mode, initTour } = e.data;

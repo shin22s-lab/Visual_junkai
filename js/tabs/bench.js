@@ -1,6 +1,6 @@
-import { S } from '../state.js?v=ae5ea75e1e';
-import { BENCH_METHODS, BENCH_NAMES, assess, summarize } from '../bench_core.js?v=ae5ea75e1e';
-import { prep, label, lineChart, COLORS } from '../draw.js?v=ae5ea75e1e';
+import { S } from '../state.js?v=e869abac31';
+import { BENCH_METHODS, BENCH_NAMES, assess, summarize } from '../bench_core.js?v=e869abac31';
+import { prep, label, lineChart, COLORS } from '../draw.js?v=e869abac31';
 
 const $ = (id) => document.getElementById(id);
 let worker = null, data = {}, ns = [], running = false, dirty = false, t0 = 0, crit = null;
@@ -16,7 +16,7 @@ function start() {
   const mode = $('b-mode').value;
   crit = readCrit();
   data = Object.fromEntries(ns.map((n) => [n, { raw: Object.fromEntries(BENCH_METHODS.map((k) => [k, []])), ms: Object.fromEntries(BENCH_METHODS.map((k) => [k, 0])), optMs: 0, N: 0, done: false, hitMax: false, hist: [] }]));
-  worker = new Worker(new URL('../bench_worker.js?v=ae5ea75e1e', import.meta.url), { type: 'module' });
+  worker = new Worker(new URL('../bench_worker.js?v=e869abac31', import.meta.url), { type: 'module' });
   worker.onmessage = onMsg;
   worker.onerror = (e) => { $('b-status').textContent = 'エラー: ' + (e.message || e); console.error(e); };
   worker.postMessage({ ns, kind: $('b-kind').value, mode, N: Math.max(30, +$('b-N').value | 0), nmax: Math.max(30, +$('b-nmax').value | 0), batch: 25, crit, model: S.model.toJSON() });
