@@ -2,8 +2,8 @@
 //  エンコーダ: 線形埋め込み → [自己注意 (1ヘッド) + 残差 → FF(ReLU) + 残差] × L 層
 //  デコーダ : 文脈 [平均埋め込み; 最初の都市; 直前の都市] → クエリ q
 //             ポインタ logit u_j = C · tanh(q·k_j / √d)  (訪問済みはマスク)
-import * as AD from './autodiff.js?v=9719cdd940';
-import { mulberry32, distMatrix, tourLength } from '../core.js?v=9719cdd940';
+import * as AD from './autodiff.js?v=ae5ea75e1e';
+import { mulberry32, distMatrix, tourLength } from '../core.js?v=ae5ea75e1e';
 
 export class AttentionModel {
   constructor({ d = 32, ff = 64, layers = 2, C = 10, seed = 1 } = {}) {

@@ -31,6 +31,14 @@ main { padding: 16px 24px 32px; max-width: 1500px; margin: 0 auto; }
 .boost { color: var(--text); font-size: 13px; background: var(--panel2); border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
 .boost:has(input:checked) { border-color: #ffd60a; color: #ffd60a; }
 .card.muted { opacity: .55; }
+.h300 { height: 300px; }
+.ok { color: #57e389; } .eq { color: #8ecae6; } .warn { color: #ffb703; }
+.tbl.bench td { vertical-align: top; text-align: right; white-space: nowrap; }
+.tbl.bench td.bad { outline: 1px solid #ff5d73; outline-offset: -2px; }
+.tbl.bench .pm { color: var(--dim); }
+.tbl.bench tr.pairs td { text-align: left; font-size: 12px; color: var(--dim); border-bottom: 2px solid var(--line); white-space: normal; }
+.scroll { overflow-x: auto; }
+input[type=text] { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font: inherit; font-size: 13px; }
 .status { font-family: var(--mono); font-size: 12px; color: var(--dim); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px; min-width: 0; position: relative; }
 .cardhead { font-size: 13px; margin: 2px 4px 8px; }

@@ -1,8 +1,8 @@
-import { S, onInstance, visible } from '../state.js?v=9719cdd940';
-import { SOM } from '../ml/som.js?v=9719cdd940';
-import * as A from '../algos.js?v=9719cdd940';
-import { tourLength } from '../core.js?v=9719cdd940';
-import { prep, mapper, drawTour, drawCities, lineChart, barChart, hue, COLORS } from '../draw.js?v=9719cdd940';
+import { S, onInstance, visible } from '../state.js?v=ae5ea75e1e';
+import { SOM } from '../ml/som.js?v=ae5ea75e1e';
+import * as A from '../algos.js?v=ae5ea75e1e';
+import { tourLength } from '../core.js?v=ae5ea75e1e';
+import { prep, mapper, drawTour, drawCities, lineChart, barChart, hue, COLORS } from '../draw.js?v=ae5ea75e1e';
 
 const $ = (id) => document.getElementById(id);
 let som = null, playing = false, raf = 0, refLen = null;

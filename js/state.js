@@ -1,5 +1,5 @@
 // アプリ全体で共有する状態 (現在のインスタンス, Attention モデル)
-import { randomInstance, distMatrix } from './core.js?v=9719cdd940';
+import { randomInstance, distMatrix } from './core.js?v=ae5ea75e1e';
 
 export const S = { n: 30, seed: 1, kind: 'uniform', pts: null, D: null, model: null, modelTag: '' };
 const listeners = [];

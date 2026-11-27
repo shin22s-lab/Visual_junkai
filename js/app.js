@@ -1,14 +1,15 @@
-import { S, setInstance } from './state.js?v=9719cdd940';
-import { AttentionModel } from './ml/attention.js?v=9719cdd940';
-import pretrained from './ml/pretrained_n20.js?v=9719cdd940';
-import * as compare from './tabs/compare.js?v=9719cdd940';
-import * as algo from './tabs/algo.js?v=9719cdd940';
-import * as som from './tabs/som.js?v=9719cdd940';
-import * as q from './tabs/q.js?v=9719cdd940';
-import * as attn from './tabs/attn.js?v=9719cdd940';
-import * as about from './tabs/about.js?v=9719cdd940';
+import { S, setInstance } from './state.js?v=ae5ea75e1e';
+import { AttentionModel } from './ml/attention.js?v=ae5ea75e1e';
+import pretrained from './ml/pretrained_n20.js?v=ae5ea75e1e';
+import * as compare from './tabs/compare.js?v=ae5ea75e1e';
+import * as algo from './tabs/algo.js?v=ae5ea75e1e';
+import * as som from './tabs/som.js?v=ae5ea75e1e';
+import * as q from './tabs/q.js?v=ae5ea75e1e';
+import * as attn from './tabs/attn.js?v=ae5ea75e1e';
+import * as bench from './tabs/bench.js?v=ae5ea75e1e';
+import * as about from './tabs/about.js?v=ae5ea75e1e';
 
-const TABS = { compare, algo, som, q, attn, about };
+const TABS = { compare, algo, som, q, attn, bench, about };
 
 S.model = new AttentionModel(pretrained.cfg);
 S.model.load(pretrained);

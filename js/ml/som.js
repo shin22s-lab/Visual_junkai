@@ -2,7 +2,7 @@
 //  M 個のニューロンをリング状に並べ、都市 x をランダムに提示 → 勝者 w* を探し
 //  近傍関数 h_k = exp(-r(k,w*)^2 / (2σ^2)) (r はリング上の距離) で w_k += η h_k (x - w_k)
 //  η, σ は幾何的に減衰。最終的に各都市の勝者ニューロン番号順に並べたものが巡回路。
-import { mulberry32, distMatrix, tourLength } from '../core.js?v=9719cdd940';
+import { mulberry32, distMatrix, tourLength } from '../core.js?v=ae5ea75e1e';
 
 export class SOM {
   constructor(pts, { ratio = 3, iters = null, lr0 = 0.8, lr1 = 0.02, sigma0 = null, sigma1 = 0.6, seed = 1 } = {}) {

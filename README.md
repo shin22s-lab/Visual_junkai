@@ -25,6 +25,7 @@ n ≤ 20 では Held-Karp 動的計画法で厳密解も求め、比較の基準
 - **比較**: 同一インスタンスで全手法を実行し、巡回長・最適 (最良) との差・実行時間を表示
 - **アルゴリズム**: 3 手法の探索過程をコマ送り再生
 - **ML① SOM / ML② Q学習 / ML③ Attention**: ブラウザ上でリアルタイムに学習し、内部状態を描画
+- **ベンチマーク**: seed 固定の問題を多数解き、最適解に対する平均超過率 ± 95% 信頼区間・最適解率・順位の有意性を表示。「十分になるまで自動」モードあり（定義はタブ内に記載）
 - **解説**: 公平性の注意点・元論文との違い・参考文献
 
 URL パラメータでインスタンスを指定できる: `?n=50&seed=3&kind=cluster#compare`（`kind` = `uniform` / `cluster` / `circle`）
@@ -50,6 +51,8 @@ js/core.js            乱数・インスタンス生成・距離
 js/algos.js           最近傍法 / 2-opt+Or-opt / 焼きなまし / Held-Karp
 js/exact.js           分枝限定法 (Boost mode)
 js/exact_worker.js    厳密解用 Web Worker
+js/bench_core.js      ベンチマーク共通部 (1 問の評価・統計・「十分」判定)
+js/bench_worker.js    ベンチマーク用 Web Worker
 js/ml/autodiff.js     最小の逆伝播ライブラリ (2 次元テンソル, Adam)
 js/ml/attention.js    Attention モデル + REINFORCE トレーナー
 js/ml/som.js          SOM
@@ -59,6 +62,7 @@ js/tabs/*.js          各タブの UI と描画
 js/draw.js            Canvas 描画 (折れ線・ヒートマップ・棒・散布)
 tools/train_attention.js  事前学習スクリプト (Node 18+)
 tools/selftest.js     全手法の解の妥当性チェック
+tools/bench.js        ベンチマーク CLI (node tools/bench.js auto 10,15,20,25,30 / node tools/bench.js 100 20 cluster)
 tools/stamp.js        キャッシュ対策: 全ファイル参照に ?v=<内容ハッシュ> を付与
 ```
 
